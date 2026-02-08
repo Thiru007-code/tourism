@@ -1,0 +1,158 @@
+<div class="contact-container">
+  <!-- Header -->
+  <section class="contact-header">
+    <h1>Contact Us</h1>
+    <p>We'd love to hear from you. Get in touch with our team for any queries</p>
+  </section>
+
+  <!-- Main Content -->
+  <section class="contact-content">
+    <!-- Contact Form -->
+    <div class="contact-form">
+      <h2>Send us a Message</h2>
+
+      <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" formControlName="name" placeholder="Enter your full name" />
+          <span class="error" *ngIf="isFieldInvalid('name')"> Please enter a valid name </span>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" formControlName="email" placeholder="Enter your email" />
+          <span class="error" *ngIf="isFieldInvalid('email')"> Please enter a valid email </span>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input
+            type="tel"
+            id="phone"
+            formControlName="phone"
+            placeholder="Enter your phone number"
+          />
+          <span class="error" *ngIf="isFieldInvalid('phone')">
+            Please enter a valid phone number
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label for="subject">Subject</label>
+          <select id="subject" formControlName="subject">
+            <option value="">Select a subject</option>
+            <option value="inquiry">General Inquiry</option>
+            <option value="booking">Booking Question</option>
+            <option value="complaint">Complaint</option>
+            <option value="feedback">Feedback</option>
+            <option value="other">Other</option>
+          </select>
+          <span class="error" *ngIf="isFieldInvalid('subject')"> Please select a subject </span>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea
+            id="message"
+            formControlName="message"
+            placeholder="Tell us how we can help..."
+            rows="6"
+          ></textarea>
+          <span class="error" *ngIf="isFieldInvalid('message')">
+            Please enter a message (at least 10 characters)
+          </span>
+        </div>
+
+        <button type="submit" class="btn btn-primary" [disabled]="submitting">
+          {{ submitting ? 'Sending...' : 'Send Message' }}
+        </button>
+      </form>
+
+      <!-- Success Message -->
+      <div class="success-message" *ngIf="messageSuccess">
+        <div class="success-icon">✓</div>
+        <h3>Message Sent Successfully!</h3>
+        <p>Thank you for contacting us. We'll get back to you soon.</p>
+      </div>
+    </div>
+
+    <!-- Contact Information -->
+    <aside class="contact-info">
+      <h2>Get in Touch</h2>
+
+      <div class="info-item">
+        <h4>📍 Address</h4>
+        <p>
+          Tourism Board<br />
+          Chennai, Tamil Nadu<br />
+          India 600001
+        </p>
+      </div>
+
+      <div class="info-item">
+        <h4>📞 Phone</h4>
+        <p>
+          <a href="tel:+914428141555">+91 (044) 2814-1555</a><br />
+          <a href="tel:+14155552671">+1 (415) 555-2671</a>
+        </p>
+      </div>
+
+      <div class="info-item">
+        <h4>📧 Email</h4>
+        <p>
+          <a href="mailto:info@tourism.com">info@tourism.com</a><br />
+          <a href="mailto:support@tourism.com">support@tourism.com</a>
+        </p>
+      </div>
+
+      <div class="info-item">
+        <h4>🕐 Business Hours</h4>
+        <p>
+          Monday - Friday: 9:00 AM - 6:00 PM<br />
+          Saturday: 10:00 AM - 4:00 PM<br />
+          Sunday: Closed
+        </p>
+      </div>
+
+      <div class="social-links">
+        <h4>Follow Us</h4>
+        <a href="#" class="social-icon">Facebook</a>
+        <a href="#" class="social-icon">Twitter</a>
+        <a href="#" class="social-icon">Instagram</a>
+        <a href="#" class="social-icon">LinkedIn</a>
+      </div>
+    </aside>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-list">
+      <div *ngFor="let item of faqItems" class="faq-item">
+        <button class="faq-question" (click)="toggleFAQ(item.id)">
+          {{ item.question }}
+          <span class="arrow" [class.open]="expandedFAQ === item.id">▼</span>
+        </button>
+        <div class="faq-answer" *ngIf="expandedFAQ === item.id">
+          {{ item.answer }}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Map Section -->
+  <section class="map-section">
+    <h2>Visit Us</h2>
+    <div class="map-container">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.506932357226!2d80.27510131533198!3d13.067392932338145!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a526f6f6f6f6f6f%3A0x6f6f6f6f6f6f6f6f!2sChennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1234567890"
+        width="100%"
+        height="400"
+        style="border: 0"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
+    </div>
+  </section>
+</div>

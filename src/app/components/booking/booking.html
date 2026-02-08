@@ -1,0 +1,140 @@
+<div class="booking-container">
+  <!-- Header -->
+  <section class="booking-header">
+    <h1>Book Your Tour</h1>
+    <p>Complete your adventure booking with just a few steps</p>
+  </section>
+
+  <!-- Booking Form -->
+  <section class="booking-form-section">
+    <div class="form-container">
+      <h2>Booking Details</h2>
+
+      <form [formGroup]="bookingForm" (ngSubmit)="onSubmit()">
+        <!-- Destination Selection -->
+        <div class="form-group">
+          <label for="destination">Select Destination</label>
+          <select id="destination" formControlName="destination">
+            <option value="">Choose a destination</option>
+            <option *ngFor="let dest of destinations" [value]="dest.name">
+              {{ dest.name }} - {{ dest.location }}
+            </option>
+          </select>
+          <span class="error" *ngIf="isFieldInvalid('destination')">
+            Please select a destination
+          </span>
+        </div>
+
+        <!-- Name -->
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" formControlName="name" placeholder="Enter your full name" />
+          <span class="error" *ngIf="isFieldInvalid('name')"> Please enter a valid name </span>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" formControlName="email" placeholder="Enter your email" />
+          <span class="error" *ngIf="isFieldInvalid('email')"> Please enter a valid email </span>
+        </div>
+
+        <!-- Phone -->
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input
+            type="tel"
+            id="phone"
+            formControlName="phone"
+            placeholder="Enter your phone number"
+          />
+          <span class="error" *ngIf="isFieldInvalid('phone')">
+            Please enter a valid phone number
+          </span>
+        </div>
+
+        <!-- Date -->
+        <div class="form-group">
+          <label for="date">Preferred Travel Date</label>
+          <input type="date" id="date" formControlName="date" />
+          <span class="error" *ngIf="isFieldInvalid('date')"> Please select a date </span>
+        </div>
+
+        <!-- Number of People -->
+        <div class="form-group">
+          <label for="people">Number of Travelers</label>
+          <input type="number" id="people" formControlName="numberOfPeople" min="1" max="10" />
+          <span class="error" *ngIf="isFieldInvalid('numberOfPeople')">
+            Please enter valid number of travelers
+          </span>
+        </div>
+
+        <!-- Special Requests -->
+        <div class="form-group">
+          <label for="requests">Special Requests (Optional)</label>
+          <textarea
+            id="requests"
+            formControlName="specialRequests"
+            placeholder="Any special requests or dietary requirements?"
+            rows="4"
+          ></textarea>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn btn-primary" [disabled]="submitting">
+          {{ submitting ? 'Processing...' : 'Confirm Booking' }}
+        </button>
+      </form>
+
+      <!-- Success Message -->
+      <div class="success-message" *ngIf="bookingSuccess">
+        <div class="success-icon">✓</div>
+        <h3>Booking Confirmed!</h3>
+        <p>{{ successMessage }}</p>
+        <p class="booking-id">Booking ID: {{ bookingData?.id }}</p>
+        <a routerLink="/destinations" class="btn btn-secondary">Continue Shopping</a>
+      </div>
+    </div>
+
+    <!-- Sidebar with Tips -->
+    <aside class="booking-sidebar">
+      <h3>Booking Tips</h3>
+      <ul>
+        <li>📌 Book at least 2 weeks in advance for better rates</li>
+        <li>💳 Multiple payment options available</li>
+        <li>🔄 Free cancellation up to 7 days before travel</li>
+        <li>👥 Family discounts available for groups</li>
+        <li>📱 Get instant confirmation on your email</li>
+        <li>🎁 Refer friends and get exclusive discounts</li>
+      </ul>
+
+      <div class="pricing-info">
+        <h4>Package Includes</h4>
+        <ul>
+          <li>✓ Accommodation</li>
+          <li>✓ Local Transportation</li>
+          <li>✓ Guided Tours</li>
+          <li>✓ Meals</li>
+          <li>✓ Travel Insurance</li>
+        </ul>
+      </div>
+    </aside>
+  </section>
+
+  <!-- Recent Bookings -->
+  <section class="recent-bookings" *ngIf="recentBookings.length > 0">
+    <h2>Recent Bookings</h2>
+    <div class="bookings-list">
+      <div *ngFor="let booking of recentBookings" class="booking-item">
+        <div class="booking-info">
+          <strong>{{ booking.name }}</strong> - {{ booking.destination }}
+          <br />
+          <small>Date: {{ booking.date }} | Travelers: {{ booking.numberOfPeople }}</small>
+        </div>
+        <div class="booking-status">
+          <span class="status-badge">Confirmed</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

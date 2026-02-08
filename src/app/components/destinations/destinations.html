@@ -1,0 +1,88 @@
+<div class="destinations-container">
+  <!-- Header -->
+  <section class="destinations-header">
+    <h1>Explore Our Destinations</h1>
+    <p>Discover the most beautiful tourist attractions across India</p>
+  </section>
+
+  <!-- Search & Filter Section -->
+  <section class="search-filter">
+    <div class="search-box">
+      <input
+        type="text"
+        placeholder="Search destinations..."
+        [(ngModel)]="searchQuery"
+        (input)="onSearch()"
+      />
+      <button class="search-btn">Search</button>
+    </div>
+
+    <div class="filter-section">
+      <label>Filter by Type:</label>
+      <select [(ngModel)]="selectedType" (change)="onFilter()">
+        <option value="all">All Destinations</option>
+        <option *ngFor="let type of destinationTypes" [value]="type">
+          {{ type }}
+        </option>
+      </select>
+    </div>
+  </section>
+
+  <!-- Results Count -->
+  <section class="results-count">
+    <p>
+      Found <strong>{{ filteredDestinations.length }}</strong> destination(s)
+    </p>
+  </section>
+
+  <!-- Destinations Grid -->
+  <section class="destinations-grid">
+    <div *ngIf="filteredDestinations.length === 0" class="no-results">
+      <p>No destinations found. Try adjusting your search criteria.</p>
+    </div>
+
+    <div *ngFor="let destination of filteredDestinations" class="destination-card">
+      <div class="card-header">
+        <h2>{{ destination.name }}</h2>
+        <span class="badge badge-{{ destination.type.toLowerCase().replace(' ', '-') }}">
+          {{ destination.type }}
+        </span>
+      </div>
+
+      <div class="card-body">
+        <div class="destination-info">
+          <p class="location"><strong>📍 Location:</strong> {{ destination.location }}</p>
+
+          <p class="description">{{ destination.description }}</p>
+
+          <div class="stats">
+            <div class="stat">
+              <span class="stat-label">Rating</span>
+              <span class="stat-value">⭐ {{ destination.rating }}</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Visitors</span>
+              <span class="stat-value">👥 {{ destination.visitors | number }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <a routerLink="/booking" class="btn btn-primary">Book Now</a>
+        <button class="btn btn-secondary" (click)="toggleDetails(destination.id)">
+          {{ expandedId === destination.id ? 'Hide' : 'View' }} Details
+        </button>
+      </div>
+
+      <!-- Expanded Details -->
+      <div *ngIf="expandedId === destination.id" class="expanded-details">
+        <h4>More Information</h4>
+        <p>Type: {{ destination.type }}</p>
+        <p>Best Time to Visit: Throughout the year</p>
+        <p>Budget: Varies based on accommodation and activities</p>
+        <p>Travel Duration: 2-5 days recommended</p>
+      </div>
+    </div>
+  </section>
+</div>

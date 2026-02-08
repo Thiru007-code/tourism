@@ -1,0 +1,58 @@
+<div class="home-container">
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Discover Amazing Destinations</h1>
+      <p>Explore the world's most beautiful tourist attractions and book your next adventure</p>
+      <div class="hero-buttons">
+        <a routerLink="/destinations" class="btn btn-primary">Explore Destinations</a>
+        <a routerLink="/booking" class="btn btn-secondary">Book Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats">
+    <div class="stat-item">
+      <h3>218.58 Million</h3>
+      <p>Tourists per year</p>
+    </div>
+    <div class="stat-item">
+      <h3>2nd Rank</h3>
+      <p>in the Tourism</p>
+    </div>
+    <div class="stat-item">
+      <h3>$990M</h3>
+      <p>Invested into tourism</p>
+    </div>
+  </section>
+
+  <!-- Featured Destinations -->
+  <section class="featured">
+    <h2>Featured Destinations</h2>
+    <div class="destination-grid">
+      <div class="destination-card" *ngFor="let dest of topDestinations">
+        <div class="card-image">
+          <h4>{{ dest.name }}</h4>
+        </div>
+        <div class="card-content">
+          <h3>{{ dest.name }}</h3>
+          <p>{{ dest.location }}</p>
+          <div class="card-rating">
+            <span class="rating">⭐ {{ dest.rating }}</span>
+            <span class="visitors">👥 {{ dest.visitors | number }}+</span>
+          </div>
+          <p class="description">{{ dest.description | slice: 0 : 100 }}...</p>
+          <a routerLink="/booking" class="btn btn-small">Book Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action -->
+  <section class="cta">
+    <h2>Ready for Your Journey?</h2>
+    <p>Plan your next vacation with us and create unforgettable memories</p>
+    <a routerLink="/booking" class="btn btn-primary btn-large">Start Booking</a>
+  </section>
+</div>
