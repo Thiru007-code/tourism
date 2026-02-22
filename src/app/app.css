@@ -1,9 +1,14 @@
+/* App shell layout */
 :host {
   display: block;
   min-height: 100vh;
-  background-color: #f8f9fa;
 }
 
-app-root {
-  display: block;
+main {
+  min-height: 100vh;
+}
+
+/* When nav is shown, pages need top padding to clear the sticky nav */
+main.has-nav {
+  padding-top: 0;
 }

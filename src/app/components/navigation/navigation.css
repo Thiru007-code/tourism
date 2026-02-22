@@ -1,101 +1,50 @@
-.navbar {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  padding: 0;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+/* ===== NAVIGATION ===== */
+nav {
+  z-index: 1000;
   position: sticky;
   top: 0;
-  z-index: 1000;
 }
 
-.nav-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 1rem 2rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+/* Active link highlight */
+nav a.active-link,
+nav a.active,
+nav a.active-mobile {
+  background: rgba(255, 255, 255, 0.25) !important;
+  color: #fff !important;
 }
 
-.nav-logo a {
-  color: white;
-  font-size: 1.8rem;
-  font-weight: bold;
-  text-decoration: none;
-  transition: transform 0.3s ease;
+nav a.active-mobile {
+  background: rgba(37, 99, 235, 0.3) !important;
+  border-left: 4px solid #fff;
+  padding-left: 1rem !important;
 }
 
-.nav-logo a:hover {
-  transform: scale(1.1);
+/* Hamburger spans */
+#mobile-menu-btn span {
+  display: block;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.nav-menu {
-  display: flex;
-  list-style: none;
-  gap: 2rem;
-  margin: 0;
-  padding: 0;
+/* User name truncation on smaller screens */
+.user-name {
+  max-width: 100px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.nav-item a {
-  color: white;
-  text-decoration: none;
-  font-weight: 500;
-  padding: 0.5rem 1rem;
-  border-radius: 4px;
-  transition: all 0.3s ease;
-  font-size: 1.1rem;
-}
-
-.nav-item a:hover {
-  background-color: rgba(255, 255, 255, 0.2);
-  transform: translateY(-2px);
-}
-
-.nav-item a.active {
-  background-color: rgba(255, 255, 255, 0.3);
-  border-bottom: 3px solid white;
-}
-
-/* Responsive Design */
-@media (max-width: 768px) {
-  .nav-container {
-    padding: 1rem;
-    flex-direction: column;
-    gap: 1rem;
-  }
-
-  .nav-menu {
-    flex-direction: column;
-    gap: 0.5rem;
-    width: 100%;
-    text-align: center;
-  }
-
-  .nav-item a {
-    display: block;
-    padding: 0.8rem;
-  }
-
-  .nav-logo a {
-    font-size: 1.5rem;
+@media (min-width: 1024px) {
+  .user-name {
+    max-width: 200px;
   }
 }
 
-@media (max-width: 480px) {
-  .nav-container {
-    padding: 0.5rem;
-  }
+/* Overlay Animation */
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
 
-  .nav-logo a {
-    font-size: 1.3rem;
-  }
-
-  .nav-item a {
-    font-size: 0.95rem;
-    padding: 0.5rem;
-  }
-
-  .nav-menu {
-    gap: 0;
-  }
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }

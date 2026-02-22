@@ -1,23 +1,124 @@
-<nav class="navbar">
-  <div class="nav-container">
-    <div class="nav-logo">
-      <a href="/">🌍 Tourism</a>
+<nav class="sticky top-0 z-50 shadow-lg" style="background: linear-gradient(135deg, #1d4ed8, #2563eb)">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16">
+
+      <!-- Logo -->
+      <a routerLink="/home" class="flex items-center gap-2 text-white font-extrabold text-xl hover:opacity-90 transition-opacity shrink-0">
+        <span class="text-2xl">✈️</span>
+        <span class="hidden sm:inline">TourIndia</span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <ul class="hidden md:flex items-center gap-1 list-none m-0 p-0">
+        <li>
+          <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}"
+             class="nav-link text-white/90 hover:text-white hover:bg-white/20 px-3 py-2 rounded-lg text-sm font-semibold transition-all">
+            🏠 Home
+          </a>
+        </li>
+        <li>
+          <a routerLink="/destinations" routerLinkActive="active"
+             class="nav-link text-white/90 hover:text-white hover:bg-white/20 px-3 py-2 rounded-lg text-sm font-semibold transition-all">
+            🌍 Destinations
+          </a>
+        </li>
+        <li>
+          <a routerLink="/booking" routerLinkActive="active"
+             class="nav-link text-white/90 hover:text-white hover:bg-white/20 px-3 py-2 rounded-lg text-sm font-semibold transition-all">
+            🎫 Book Tour
+          </a>
+        </li>
+        <li>
+          <a routerLink="/contact" routerLinkActive="active"
+             class="nav-link text-white/90 hover:text-white hover:bg-white/20 px-3 py-2 rounded-lg text-sm font-semibold transition-all">
+            📞 Contact
+          </a>
+        </li>
+      </ul>
+
+      <!-- Desktop User + Logout -->
+      <div class="hidden md:flex items-center gap-3">
+        <span class="text-white/70 text-sm user-name" title="{{ auth.currentUser()?.name }}">
+          👤 {{ auth.currentUser()?.name }}
+        </span>
+        <button id="nav-logout-btn" (click)="logout()"
+          class="logout-btn text-white text-sm font-semibold px-4 py-1.5 rounded-full border border-white/40 hover:bg-white/20 hover:border-white/70 transition-all">
+          🚪 Logout
+        </button>
+      </div>
+
+      <!-- Mobile Hamburger -->
+      <div class="md:hidden flex items-center gap-2">
+        <span class="text-white/80 text-xs font-semibold" *ngIf="!isMenuOpen">MENU</span>
+        <button (click)="toggleMenu()" id="mobile-menu-btn"
+          class="flex flex-col justify-center items-center w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 transition-all gap-1.5 p-2"
+          [attr.aria-label]="isMenuOpen ? 'Close menu' : 'Open menu'"
+          [attr.aria-expanded]="isMenuOpen">
+          <span class="w-5 h-0.5 bg-white block transition-all duration-300"
+            [style.transform]="isMenuOpen ? 'rotate(45deg) translate(3px, 3.5px)' : 'none'"></span>
+          <span class="w-5 h-0.5 bg-white block transition-all duration-300"
+            [style.opacity]="isMenuOpen ? '0' : '1'"></span>
+          <span class="w-5 h-0.5 bg-white block transition-all duration-300"
+            [style.transform]="isMenuOpen ? 'rotate(-45deg) translate(3px, -3.5px)' : 'none'"></span>
+        </button>
+      </div>
     </div>
-    <ul class="nav-menu">
-      <li class="nav-item">
-        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-          Home
-        </a>
-      </li>
-      <li class="nav-item">
-        <a routerLink="/destinations" routerLinkActive="active"> Destinations </a>
-      </li>
-      <li class="nav-item">
-        <a routerLink="/booking" routerLinkActive="active"> Book a Tour </a>
-      </li>
-      <li class="nav-item">
-        <a routerLink="/contact" routerLinkActive="active"> Contact Us </a>
-      </li>
-    </ul>
+  </div>
+
+  <!-- Mobile Menu (Overlay Style) -->
+  <div *ngIf="isMenuOpen" 
+    class="md:hidden fixed inset-0 z-40 animate-fade-in"
+    style="background: rgba(10, 20, 60, 0.95); backdrop-filter: blur(12px); top: 64px;">
+    
+    <div class="flex flex-col h-full p-8 animate-slide-in-top">
+      <div class="mb-8 pb-6 border-b border-white/10">
+        <p class="text-white/50 text-xs font-bold uppercase tracking-widest mb-2">My Trip</p>
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center text-xl">👤</div>
+          <div>
+            <p class="text-white font-bold text-lg">{{ auth.currentUser()?.name }}</p>
+            <p class="text-white/40 text-xs">{{ auth.currentUser()?.email }}</p>
+          </div>
+        </div>
+      </div>
+
+      <nav class="flex-1">
+        <ul class="flex flex-col list-none m-0 p-0 gap-4">
+          <li>
+            <a routerLink="/home" routerLinkActive="active-mobile" [routerLinkActiveOptions]="{exact:true}"
+               (click)="closeMenu()"
+               class="flex items-center gap-4 text-white hover:text-blue-400 py-3 text-2xl font-black transition-all">
+              <span class="text-xl">🏠</span> Home
+            </a>
+          </li>
+          <li>
+            <a routerLink="/destinations" routerLinkActive="active-mobile" (click)="closeMenu()"
+               class="flex items-center gap-4 text-white hover:text-blue-400 py-3 text-2xl font-black transition-all">
+              <span class="text-xl">🌍</span> Destinations
+            </a>
+          </li>
+          <li>
+            <a routerLink="/booking" routerLinkActive="active-mobile" (click)="closeMenu()"
+               class="flex items-center gap-4 text-white hover:text-blue-400 py-3 text-2xl font-black transition-all">
+              <span class="text-xl">🎫</span> Book Tour
+            </a>
+          </li>
+          <li>
+            <a routerLink="/contact" routerLinkActive="active-mobile" (click)="closeMenu()"
+               class="flex items-center gap-4 text-white hover:text-blue-400 py-3 text-2xl font-black transition-all">
+              <span class="text-xl">📞</span> Contact
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="mt-auto pt-8 border-t border-white/10">
+        <button id="mobile-logout-btn" (click)="logout()"
+          class="w-full flex items-center justify-center gap-3 text-white bg-red-500/20 border border-red-500/30 py-4 rounded-xl text-lg font-bold hover:bg-red-500/40 transition-all">
+          🚪 Logout Session
+        </button>
+        <p class="text-center text-white/30 text-[10px] mt-6 tracking-widest uppercase">TourIndia Mobile v1.0</p>
+      </div>
+    </div>
   </div>
 </nav>

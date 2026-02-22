@@ -1,0 +1,163 @@
+<div class="login-root">
+
+  <!-- Background blobs -->
+  <div class="blob blob-1" aria-hidden="true"></div>
+  <div class="blob blob-2" aria-hidden="true"></div>
+  <div class="blob blob-3" aria-hidden="true"></div>
+
+  <!-- Back to landing -->
+  <a routerLink="/landing" id="login-back-btn" class="back-link">
+    ← Back to Home
+  </a>
+
+  <div class="login-container animate-fade-in">
+
+    <!-- Left Panel -->
+    <div class="login-left">
+      <div class="login-brand">
+        <div class="brand-icon">🌍</div>
+        <h1 class="brand-name">TourIndia</h1>
+      </div>
+      <h2 class="login-tagline">
+        {{ isRegister() ? 'Join our community of' : 'Your journey to' }}<br/>
+        <span class="gradient-text">{{ isRegister() ? 'world travellers' : 'incredible India' }}</span><br/>
+        {{ isRegister() ? 'today.' : 'starts here.' }}
+      </h2>
+      <p class="login-desc">Sign in to explore 15+ handpicked destinations, book your dream trip, and create memories that last a lifetime.</p>
+
+      <div class="login-features">
+        <div class="login-feature">
+          <span class="lf-icon">🏛️</span>
+          <span>Heritage & Temple Tours</span>
+        </div>
+        <div class="login-feature">
+          <span class="lf-icon">🏖️</span>
+          <span>Beach & Coastal Escapes</span>
+        </div>
+        <div class="login-feature">
+          <span class="lf-icon">🏔️</span>
+          <span>Hill Station Retreats</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Panel — Form -->
+    <div class="login-right">
+      <div class="login-card">
+        <div class="login-card-header">
+          <h2 class="login-title">{{ isRegister() ? 'Create Account ✨' : 'Welcome Back 👋' }}</h2>
+          <p class="login-subtitle">{{ isRegister() ? 'Start your journey with us' : 'Sign in to continue your adventure' }}</p>
+        </div>
+
+        <!-- Error / Success messages -->
+        @if (errorMessage()) {
+          <div class="alert alert-error animate-shake" role="alert">
+            ⚠️ {{ errorMessage() }}
+          </div>
+        }
+        @if (successMessage()) {
+          <div class="alert alert-success animate-fade-in" role="status">
+            ✅ {{ successMessage() }}
+          </div>
+        }
+
+        <!-- Form -->
+        <form (ngSubmit)="onSubmit()" #loginForm="ngForm" novalidate>
+
+          <!-- Full Name (Register only) -->
+          @if (isRegister()) {
+            <div class="form-group animate-slide-in-top">
+              <label for="reg-name" class="form-label">Full Name</label>
+              <div class="input-wrapper">
+                <span class="input-icon">👤</span>
+                <input
+                  id="reg-name"
+                  type="text"
+                  name="name"
+                  [(ngModel)]="name"
+                  class="form-input"
+                  placeholder="Enter your name"
+                  required
+                />
+              </div>
+            </div>
+          }
+
+          <!-- Email -->
+          <div class="form-group">
+            <label for="login-email" class="form-label">Email Address</label>
+            <div class="input-wrapper">
+              <span class="input-icon">📧</span>
+              <input
+                id="login-email"
+                type="email"
+                name="email"
+                [(ngModel)]="email"
+                class="form-input"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+              />
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div class="form-group">
+            <label for="login-password" class="form-label">Password</label>
+            <div class="input-wrapper">
+              <span class="input-icon">🔒</span>
+              <input
+                id="login-password"
+                [type]="showPassword() ? 'text' : 'password'"
+                name="password"
+                [(ngModel)]="password"
+                class="form-input"
+                placeholder="Enter your password"
+                autocomplete="{{ isRegister() ? 'new-password' : 'current-password' }}"
+                required
+              />
+              <button
+                type="button"
+                id="toggle-password-btn"
+                class="toggle-password"
+                (click)="togglePassword()"
+              >
+                {{ showPassword() ? '🙈' : '👁️' }}
+              </button>
+            </div>
+          </div>
+
+          <!-- Submit -->
+          <button
+            id="login-submit-btn"
+            type="submit"
+            class="submit-btn"
+            [disabled]="isLoading()"
+          >
+            @if (isLoading()) {
+              <span class="spinner" aria-hidden="true"></span>
+              {{ isRegister() ? 'Creating account...' : 'Signing in...' }}
+            } @else {
+              {{ isRegister() ? '✨ Create Account' : '✈️ Sign In' }}
+            }
+          </button>
+
+          <div class="text-center mt-8 p-4 bg-gray-50/10 rounded-xl border border-white/5">
+            <p class="text-white/60 text-sm mb-3">{{ isRegister() ? 'Already a member?' : "New here? Start your adventure today!" }}</p>
+            <button type="button" (click)="toggleMode()" class="signup-toggle-btn">
+              {{ isRegister() ? '← Go to Login' : '✨ Create Free Account' }}
+            </button>
+          </div>
+
+        </form>
+
+        <p class="login-footer-note mt-8">
+          By signing {{ isRegister() ? 'up' : 'in' }}, you agree to our
+          <a href="#" class="text-link">Terms</a> &
+          <a href="#" class="text-link">Privacy</a>.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>

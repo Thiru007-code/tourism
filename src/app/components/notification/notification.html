@@ -1,0 +1,26 @@
+<div class="fixed top-5 right-5 z-[9999] flex flex-col gap-3 min-w-[300px] max-w-md">
+  <div
+    *ngFor="let n of notifications$ | async"
+    class="relative p-4 rounded-xl shadow-2xl flex items-center gap-4 border-l-8 transition-all duration-300 animate-notification"
+    [ngClass]="getTypeClass(n.type)"
+    [style.border-left-color]="'rgba(0,0,0,0.1)'"
+  >
+    <div class="flex-shrink-0 text-3xl">
+      <i class="bi" [ngClass]="'bi-' + getIcon(n.type)"></i>
+    </div>
+    <div class="flex-grow">
+      <p class="font-bold text-sm uppercase tracking-wider opacity-90 mb-0.5">
+        {{ n.type }}
+      </p>
+      <p class="text-[15px] leading-tight font-medium">
+        {{ n.message }}
+      </p>
+    </div>
+    <button
+      (click)="remove(n.id)"
+      class="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center hover:bg-black/10 transition-colors"
+    >
+      <i class="bi bi-x-lg"></i>
+    </button>
+  </div>
+</div>

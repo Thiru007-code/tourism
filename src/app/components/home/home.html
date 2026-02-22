@@ -1,58 +1,188 @@
-<div class="home-container">
+<div class="w-full overflow-x-hidden">
   <!-- Hero Section -->
-  <section class="hero">
-    <div class="hero-content">
-      <h1>Discover Amazing Destinations</h1>
-      <p>Explore the world's most beautiful tourist attractions and book your next adventure</p>
-      <div class="hero-buttons">
-        <a routerLink="/destinations" class="btn btn-primary">Explore Destinations</a>
-        <a routerLink="/booking" class="btn btn-secondary">Book Now</a>
+  <section
+    class="relative flex items-center justify-center text-center text-white py-20 md:py-40 px-4 sm:px-8 min-h-screen bg-cover bg-center"
+    style="
+      background-image:
+        linear-gradient(rgba(10, 20, 60, 0.6), rgba(10, 20, 60, 0.6)),
+        url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1200&h=600&fit=crop');
+    "
+  >
+    <div class="relative z-10 max-w-3xl mx-auto animate-slide-in-top">
+      <div class="inline-block bg-white/20 backdrop-blur-sm border border-white/30 text-white text-sm font-semibold px-4 py-1.5 rounded-full mb-6">
+        🌟 Welcome to TourIndia
+      </div>
+      <h1 class="text-3xl sm:text-5xl md:text-7xl font-bold mb-4 drop-shadow-lg leading-tight">
+        Discover Amazing Destinations
+      </h1>
+      <p class="text-sm sm:text-lg md:text-xl mb-8 opacity-90 max-w-xl mx-auto leading-relaxed">
+        Explore the world's most beautiful tourist attractions and book your next adventure
+      </p>
+      <div class="flex gap-3 sm:gap-4 justify-center flex-wrap">
+        <a
+          routerLink="/destinations"
+          class="inline-block px-6 sm:px-8 py-3 sm:py-4 text-white font-bold rounded-lg transition-all shadow-lg btn-lift btn-glow active:scale-95 text-sm sm:text-base"
+          style="background-color: #2563eb"
+          >Explore Destinations</a
+        >
+        <a
+          routerLink="/booking"
+          class="inline-block px-6 sm:px-8 py-3 sm:py-4 bg-white/25 text-white font-bold border-2 border-white rounded-lg transition-all hover:bg-white/40 btn-lift active:scale-95 text-sm sm:text-base"
+          >Book Now</a
+        >
       </div>
     </div>
   </section>
 
   <!-- Stats Section -->
-  <section class="stats">
-    <div class="stat-item">
-      <h3>218.58 Million</h3>
-      <p>Tourists per year</p>
+  <section
+    class="grid grid-cols-1 sm:grid-cols-3 gap-0 py-12 px-4 sm:px-8 text-center"
+    style="background: linear-gradient(to bottom, rgba(37, 99, 235, 0.9), rgba(29, 78, 216, 0.9))"
+  >
+    <div class="stat-item animate-float py-4 sm:py-0">
+      <h3 class="text-4xl sm:text-5xl font-bold text-white mb-2">218.58M</h3>
+      <p class="text-lg text-gray-100">🌍 Tourists per year</p>
     </div>
-    <div class="stat-item">
-      <h3>2nd Rank</h3>
-      <p>in the Tourism</p>
+    <div class="stat-item animate-float py-4 sm:py-0 border-t border-b sm:border-t-0 sm:border-b-0 sm:border-l sm:border-r border-white/20" style="animation-delay: 0.3s">
+      <h3 class="text-4xl sm:text-5xl font-bold text-white mb-2">2nd</h3>
+      <p class="text-lg text-gray-100">🏆 Rank in Tourism</p>
     </div>
-    <div class="stat-item">
-      <h3>$990M</h3>
-      <p>Invested into tourism</p>
+    <div class="stat-item animate-float py-4 sm:py-0" style="animation-delay: 0.6s">
+      <h3 class="text-4xl sm:text-5xl font-bold text-white mb-2">$990M</h3>
+      <p class="text-lg text-gray-100">💰 Invested into tourism</p>
     </div>
   </section>
 
   <!-- Featured Destinations -->
-  <section class="featured">
-    <h2>Featured Destinations</h2>
-    <div class="destination-grid">
-      <div class="destination-card" *ngFor="let dest of topDestinations">
-        <div class="card-image">
-          <h4>{{ dest.name }}</h4>
+  <section class="py-16 px-4 sm:px-8 max-w-6xl mx-auto">
+    <!-- India Section -->
+    <div class="mb-16">
+      <div class="flex justify-between items-end mb-8">
+        <div class="animate-slide-in-left">
+          <h2 class="text-3xl sm:text-4xl font-black text-gray-800">Trending in India 🇮🇳</h2>
+          <p class="text-gray-500 mt-2">Discover the soul of incredible India</p>
         </div>
-        <div class="card-content">
-          <h3>{{ dest.name }}</h3>
-          <p>{{ dest.location }}</p>
-          <div class="card-rating">
-            <span class="rating">⭐ {{ dest.rating }}</span>
-            <span class="visitors">👥 {{ dest.visitors | number }}+</span>
+        <a routerLink="/destinations" [queryParams]="{category: 'domestic'}" class="text-blue-600 font-bold hover:underline mb-1 hidden sm:block animate-slide-in-right">View All India Tours →</a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div
+          *ngFor="let dest of domesticFeatured; let i = index"
+          class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-500 border border-gray-100 flex flex-col group animate-slide-in-bottom"
+          [style.animation-delay]="i * 0.1 + 's'"
+        >
+          <div class="relative h-44 overflow-hidden">
+            <img [src]="dest.image" [alt]="dest.name" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+            <div class="absolute top-3 right-3 bg-white/95 backdrop-blur-md text-blue-600 px-2.5 py-1 rounded-xl font-black text-xs shadow-lg">
+              {{ formatPrice(dest.price) }}
+            </div>
           </div>
-          <p class="description">{{ dest.description | slice: 0 : 100 }}...</p>
-          <a routerLink="/booking" class="btn btn-small">Book Now</a>
+          <div class="p-5 flex-1 flex flex-col">
+            <h3 class="text-lg font-bold text-gray-800 mb-1 truncate">{{ dest.name }}</h3>
+            <p class="text-gray-400 text-[10px] font-bold uppercase tracking-widest mb-4">📍 {{ dest.location }}</p>
+            <div class="mt-auto flex gap-2">
+              <button (click)="showDetails(dest)" class="flex-1 py-2.5 border-2 border-gray-50 rounded-xl font-bold text-xs text-gray-400 hover:bg-gray-50 transition-all active:scale-95">Details</button>
+              <a routerLink="/booking" [queryParams]="{destination: dest.name}" class="flex-1 py-2.5 bg-blue-600 text-white rounded-xl font-bold text-xs text-center shadow-md hover:shadow-blue-200 transition-all active:scale-95">Book</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- International Section -->
+    <div class="mb-16">
+      <div class="flex justify-between items-end mb-8">
+        <div class="animate-slide-in-left">
+          <h2 class="text-3xl sm:text-4xl font-black text-gray-800">Global Getaways ✈️</h2>
+          <p class="text-gray-500 mt-2">World-class experiences waiting for you</p>
+        </div>
+        <a routerLink="/destinations" [queryParams]="{category: 'international'}" class="text-blue-600 font-bold hover:underline mb-1 hidden sm:block animate-slide-in-right">View All Foreign Tours →</a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div
+          *ngFor="let dest of internationalFeatured; let i = index"
+          class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-500 border border-gray-100 flex flex-col group animate-slide-in-bottom"
+          [style.animation-delay]="i * 0.1 + 's'"
+        >
+          <div class="relative h-44 overflow-hidden">
+            <img [src]="dest.image" [alt]="dest.name" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+            <div class="absolute top-3 right-3 bg-white/95 backdrop-blur-md text-blue-600 px-2.5 py-1 rounded-xl font-black text-xs shadow-lg">
+              {{ formatPrice(dest.price) }}
+            </div>
+          </div>
+          <div class="p-5 flex-1 flex flex-col">
+            <h3 class="text-lg font-bold text-gray-800 mb-1 truncate">{{ dest.name }}</h3>
+            <p class="text-gray-400 text-[10px] font-bold uppercase tracking-widest mb-4">📍 {{ dest.location }}</p>
+            <div class="mt-auto flex gap-2">
+              <button (click)="showDetails(dest)" class="flex-1 py-2.5 border-2 border-gray-50 rounded-xl font-bold text-xs text-gray-400 hover:bg-gray-50 transition-all active:scale-95">Details</button>
+              <a routerLink="/booking" [queryParams]="{destination: dest.name}" class="flex-1 py-2.5 bg-blue-600 text-white rounded-xl font-bold text-xs text-center shadow-md hover:shadow-blue-200 transition-all active:scale-95">Book</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Special Picks Section (The new part) -->
+    <div>
+      <div class="flex justify-between items-end mb-8">
+        <div class="animate-slide-in-left">
+          <h2 class="text-3xl sm:text-4xl font-black text-gray-800">Hidden Gems & Picks 💎</h2>
+          <p class="text-gray-500 mt-2">Curated locations you shouldn't miss</p>
+        </div>
+        <a routerLink="/destinations" class="text-purple-600 font-bold hover:underline mb-1 hidden sm:block animate-slide-in-right">Discover More →</a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div
+          *ngFor="let dest of specialPicks; let i = index"
+          class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 border border-purple-50 flex flex-col group animate-zoom-in"
+          [style.animation-delay]="i * 0.15 + 's'"
+        >
+          <div class="relative h-44 overflow-hidden">
+            <img [src]="dest.image" [alt]="dest.name" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000">
+            <div class="absolute inset-0 bg-purple-600/10 group-hover:bg-transparent transition-colors"></div>
+            <div class="absolute top-3 left-3 bg-purple-600 text-white px-3 py-1 rounded-lg font-bold text-[10px] uppercase tracking-tighter shadow-lg">
+              Editor's Choice
+            </div>
+          </div>
+          <div class="p-5 flex-1 flex flex-col border-t-4 border-purple-500">
+            <h3 class="text-lg font-black text-gray-800 mb-1">{{ dest.name }}</h3>
+            <p class="text-gray-400 text-[10px] font-bold uppercase tracking-widest mb-4">📍 {{ dest.location }}</p>
+            <div class="mt-auto">
+              <a routerLink="/booking" [queryParams]="{destination: dest.name}" 
+                 class="w-full block py-3 bg-gray-900 text-white text-center rounded-xl font-black text-xs hover:bg-purple-600 hover:shadow-xl transition-all active:scale-95">
+                Reserve Experience
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Call to Action -->
-  <section class="cta">
-    <h2>Ready for Your Journey?</h2>
-    <p>Plan your next vacation with us and create unforgettable memories</p>
-    <a routerLink="/booking" class="btn btn-primary btn-large">Start Booking</a>
+  <section
+    class="py-14 sm:py-16 px-4 sm:px-8 text-white text-center relative overflow-hidden"
+    style="
+      background:
+        linear-gradient(rgba(37, 99, 235, 0.85), rgba(59, 130, 246, 0.85)),
+        url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1200&h=400&fit=crop');
+      background-size: cover;
+      background-position: center;
+    "
+  >
+    <div class="relative z-10 max-w-2xl mx-auto">
+      <h2 class="text-3xl sm:text-4xl font-bold mb-4 animate-slide-in-left">Ready for Your Journey? 🚀</h2>
+      <p class="text-lg sm:text-xl mb-8 opacity-90 animate-slide-in-right">
+        Plan your next vacation with us and create unforgettable memories
+      </p>
+      <a
+        routerLink="/booking"
+        class="inline-block px-8 sm:px-10 py-3 sm:py-4 text-white font-bold text-base sm:text-lg rounded-lg transition-all shadow-lg btn-lift btn-glow active:scale-95"
+        style="background-color: #1d4ed8"
+        >Start Booking ✈️</a
+      >
+    </div>
   </section>
 </div>

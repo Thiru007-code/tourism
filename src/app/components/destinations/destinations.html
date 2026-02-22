@@ -1,88 +1,224 @@
-<div class="destinations-container">
+<div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
   <!-- Header -->
-  <section class="destinations-header">
-    <h1>Explore Our Destinations</h1>
-    <p>Discover the most beautiful tourist attractions across India</p>
-  </section>
-
-  <!-- Search & Filter Section -->
-  <section class="search-filter">
-    <div class="search-box">
-      <input
-        type="text"
-        placeholder="Search destinations..."
-        [(ngModel)]="searchQuery"
-        (input)="onSearch()"
-      />
-      <button class="search-btn">Search</button>
-    </div>
-
-    <div class="filter-section">
-      <label>Filter by Type:</label>
-      <select [(ngModel)]="selectedType" (change)="onFilter()">
-        <option value="all">All Destinations</option>
-        <option *ngFor="let type of destinationTypes" [value]="type">
-          {{ type }}
-        </option>
-      </select>
+  <section
+    class="text-center mb-8 sm:mb-12 p-8 sm:p-12 bg-cover bg-center rounded-2xl text-white animate-slide-in-top relative overflow-hidden shadow-2xl"
+    [style]="
+      'background-image: linear-gradient(rgba(10, 25, 70, 0.6), rgba(10, 25, 70, 0.6)), url(' +
+      headerBackgroundImage +
+      '); background-size: cover; background-position: center;'
+    "
+  >
+    <div class="relative z-10">
+      <h1 class="text-3xl sm:text-5xl font-black mb-3 drop-shadow-lg tracking-tight">🌍 Explore Your Next Adventure</h1>
+      <p class="text-base sm:text-lg opacity-90 font-medium">From the temples of India to the streets of Paris — we take you everywhere.</p>
     </div>
   </section>
 
-  <!-- Results Count -->
-  <section class="results-count">
-    <p>
-      Found <strong>{{ filteredDestinations.length }}</strong> destination(s)
-    </p>
+  <!-- Category Selector (Tabs) -->
+  <section class="mb-8 flex justify-center animate-fade-in">
+    <div class="bg-gray-100 p-1.5 rounded-2xl flex gap-1 shadow-inner">
+      <button 
+        (click)="selectedCategory = 'all'; filterDestinations()"
+        [class]="selectedCategory === 'all' ? 'bg-blue-600 text-white' : 'text-gray-600 hover:bg-gray-200'"
+        class="px-6 py-2.5 rounded-xl font-bold text-sm transition-all active:scale-95 shadow-sm">
+        🌟 All Tours
+      </button>
+      <button 
+        (click)="selectedCategory = 'domestic'; filterDestinations()"
+        [class]="selectedCategory === 'domestic' ? 'bg-blue-600 text-white' : 'text-gray-600 hover:bg-gray-200'"
+        class="px-6 py-2.5 rounded-xl font-bold text-sm transition-all active:scale-95">
+        🇮🇳 India Tours
+      </button>
+      <button 
+        (click)="selectedCategory = 'international'; filterDestinations()"
+        [class]="selectedCategory === 'international' ? 'bg-blue-600 text-white' : 'text-gray-600 hover:bg-gray-200'"
+        class="px-6 py-2.5 rounded-xl font-bold text-sm transition-all active:scale-95">
+        ✈️ Foreign Tours
+      </button>
+    </div>
   </section>
 
-  <!-- Destinations Grid -->
-  <section class="destinations-grid">
-    <div *ngIf="filteredDestinations.length === 0" class="no-results">
-      <p>No destinations found. Try adjusting your search criteria.</p>
+  <!-- Search & Filter -->
+  <section class="flex flex-col gap-4 mb-10 animate-slide-in-left bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
+    <!-- Search row -->
+    <div class="flex gap-2">
+      <div class="relative flex-1">
+        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">🔍</span>
+        <input
+          type="text"
+          placeholder="Search for cities, landmarks, or vibes..."
+          [(ngModel)]="searchQuery"
+          (input)="onSearch()"
+          class="w-full pl-11 pr-4 py-3.5 border-2 border-gray-100 rounded-xl text-sm sm:text-base transition-all focus:outline-none focus:border-blue-600 focus:ring-4 focus:ring-blue-50"
+        />
+      </div>
+      <button
+        class="px-6 sm:px-10 py-3.5 text-white font-black rounded-xl transition-all hover:scale-105 hover:shadow-lg active:scale-95 shrink-0 text-sm sm:text-base"
+        style="background: linear-gradient(135deg, #2563eb, #1d4ed8)"
+        (click)="onSearch()"
+      >
+        Search
+      </button>
     </div>
 
-    <div *ngFor="let destination of filteredDestinations" class="destination-card">
-      <div class="card-header">
-        <h2>{{ destination.name }}</h2>
-        <span class="badge badge-{{ destination.type.toLowerCase().replace(' ', '-') }}">
-          {{ destination.type }}
-        </span>
+    <!-- Filter row -->
+    <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-3 items-center pt-2">
+      <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 flex-1">
+        <label class="font-bold text-gray-500 text-[10px] sm:text-xs whitespace-nowrap uppercase tracking-widest pl-1">Vibe Type</label>
+        <select
+          [(ngModel)]="selectedType"
+          (change)="onFilter()"
+          class="w-full px-3 py-2.5 border-2 border-gray-100 rounded-xl text-xs sm:text-sm font-semibold transition-all focus:outline-none focus:border-blue-600 bg-white cursor-pointer hover:bg-gray-50"
+        >
+          <option value="all">Any Experience</option>
+          <option *ngFor="let type of destinationTypes" [value]="type">{{ type }}</option>
+        </select>
       </div>
 
-      <div class="card-body">
-        <div class="destination-info">
-          <p class="location"><strong>📍 Location:</strong> {{ destination.location }}</p>
+      <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 flex-1">
+        <label class="font-bold text-gray-500 text-[10px] sm:text-xs whitespace-nowrap uppercase tracking-widest pl-1">Price Range</label>
+        <select
+          [(ngModel)]="selectedPriceRange"
+          (change)="onFilter()"
+          class="w-full px-3 py-2.5 border-2 border-gray-100 rounded-xl text-xs sm:text-sm font-semibold transition-all focus:outline-none focus:border-blue-600 bg-white cursor-pointer hover:bg-gray-50"
+        >
+          <option value="all">Any Budget</option>
+          <option value="0-5000">Economic (Under ₹5k)</option>
+          <option value="5000-10000">Standard (₹5k - ₹10k)</option>
+          <option value="10000-20000">Premium (₹10k - ₹20k)</option>
+          <option value="20000-50000">Luxury (₹20k - ₹50k)</option>
+          <option value="50000+">Global (₹50k+)</option>
+        </select>
+      </div>
+      
+      <button
+        *ngIf="selectedType !== 'all' || selectedPriceRange !== 'all' || searchQuery || selectedCategory !== 'all'"
+        class="col-span-2 sm:col-span-1 px-4 py-2.5 text-red-500 font-bold rounded-xl transition-all hover:bg-red-50 text-[10px] sm:text-xs uppercase tracking-widest flex items-center justify-center gap-2"
+        (click)="searchQuery = ''; selectedType = 'all'; selectedPriceRange = 'all'; selectedCategory = 'all'; onFilter()"
+      >
+        <span>✕</span> Reset All
+      </button>
+    </div>
+  </section>
 
-          <p class="description">{{ destination.description }}</p>
+  <!-- Empty state -->
+  <div
+    *ngIf="filteredDestinations.length === 0"
+    class="text-center py-20 px-8 bg-gray-50 rounded-3xl text-gray-400 animate-zoom-in"
+  >
+    <p class="text-6xl mb-6">🏜️</p>
+    <p class="text-3xl font-black text-gray-800 mb-2">No results found</p>
+    <p class="text-base mb-8">Try changing your filters or searching for something else.</p>
+    <button
+      class="px-8 py-3 bg-blue-600 text-white font-bold rounded-xl hover:scale-105 transition-all shadow-lg active:scale-95"
+      (click)="searchQuery = ''; selectedType = 'all'; selectedPriceRange = 'all'; selectedCategory = 'all'; onFilter()"
+    >
+      Clear All Filters
+    </button>
+  </div>
 
-          <div class="stats">
-            <div class="stat">
-              <span class="stat-label">Rating</span>
-              <span class="stat-value">⭐ {{ destination.rating }}</span>
-            </div>
-            <div class="stat">
-              <span class="stat-label">Visitors</span>
-              <span class="stat-value">👥 {{ destination.visitors | number }}</span>
-            </div>
-          </div>
+  <!-- International Destinations Section -->
+  <div *ngIf="internationalDestinations.length > 0 && (selectedCategory === 'all' || selectedCategory === 'international')" class="mb-16">
+    <div class="flex items-center gap-4 mb-8">
+      <h2 class="text-2xl sm:text-3xl font-black text-gray-800 whitespace-nowrap">✈️ Foreign Tours</h2>
+      <div class="h-1 bg-blue-100 flex-1 rounded-full"></div>
+      <span class="bg-blue-600 text-white px-4 py-1 rounded-full text-xs font-bold">{{ internationalDestinations.length }} PLACES</span>
+    </div>
+    
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 sm:gap-8">
+      <ng-container *ngFor="let dest of internationalDestinations; let i = index">
+         <ng-container [ngTemplateOutlet]="destCard" [ngTemplateOutletContext]="{ destination: dest, index: i }"></ng-container>
+      </ng-container>
+    </div>
+  </div>
+
+  <!-- Indian Destinations Section -->
+  <div *ngIf="domesticDestinations.length > 0 && (selectedCategory === 'all' || selectedCategory === 'domestic')">
+    <div class="flex items-center gap-4 mb-8">
+      <h2 class="text-2xl sm:text-3xl font-black text-gray-800 whitespace-nowrap">🇮🇳 India Tours</h2>
+      <div class="h-1 bg-green-100 flex-1 rounded-full"></div>
+      <span class="bg-green-600 text-white px-4 py-1 rounded-full text-xs font-bold">{{ domesticDestinations.length }} PLACES</span>
+    </div>
+    
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 sm:gap-8">
+      <ng-container *ngFor="let dest of domesticDestinations; let i = index">
+         <ng-container [ngTemplateOutlet]="destCard" [ngTemplateOutletContext]="{ destination: dest, index: i }"></ng-container>
+      </ng-container>
+    </div>
+  </div>
+
+  <!-- Reusable Card Template -->
+  <ng-template #destCard let-destination="destination" let-i="index">
+    <div
+      class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all duration-500 flex flex-col border border-gray-100 group animate-slide-in-bottom"
+      [style.animation-delay]="i * 0.05 + 's'"
+    >
+      <!-- Image Wrapper -->
+      <div class="w-full h-56 bg-gray-200 overflow-hidden relative">
+        <img
+          [src]="destination.image"
+          [alt]="destination.name"
+          class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+        
+        <!-- Badges -->
+        <div class="absolute top-4 right-4 bg-white/95 backdrop-blur-md text-blue-600 px-3 py-1.5 rounded-xl font-black text-sm shadow-xl z-10 border border-blue-50">
+          {{ formatPrice(destination.price) }}
+        </div>
+        <div class="absolute top-4 left-4 bg-black/40 backdrop-blur-md text-white px-3 py-1 rounded-lg text-[10px] font-bold uppercase tracking-widest border border-white/20">
+          {{ destination.type }}
+        </div>
+        
+        <!-- Bottom overlay info -->
+        <div class="absolute bottom-4 left-4 right-4 transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+          <p class="text-white text-xs font-medium">📍 {{ destination.location }}</p>
         </div>
       </div>
 
-      <div class="card-footer">
-        <a routerLink="/booking" class="btn btn-primary">Book Now</a>
-        <button class="btn btn-secondary" (click)="toggleDetails(destination.id)">
-          {{ expandedId === destination.id ? 'Hide' : 'View' }} Details
-        </button>
-      </div>
+      <!-- Content -->
+      <div class="p-6 flex-1 flex flex-col">
+        <h2 class="text-xl font-extrabold text-gray-800 mb-2 truncate group-hover:text-blue-600 transition-colors">
+          {{ destination.name }}
+        </h2>
+        
+        <p class="text-gray-500 mb-4 leading-relaxed text-sm line-clamp-2 h-10 flex-1">
+          {{ destination.description }}
+        </p>
 
-      <!-- Expanded Details -->
-      <div *ngIf="expandedId === destination.id" class="expanded-details">
-        <h4>More Information</h4>
-        <p>Type: {{ destination.type }}</p>
-        <p>Best Time to Visit: Throughout the year</p>
-        <p>Budget: Varies based on accommodation and activities</p>
-        <p>Travel Duration: 2-5 days recommended</p>
+        <!-- Stats Bar -->
+        <div class="flex items-center justify-between py-4 border-t border-gray-50 mb-4">
+          <div class="flex flex-col">
+            <span class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Rating</span>
+            <span class="text-sm font-black text-blue-600">⭐ {{ destination.rating }}</span>
+          </div>
+          <div class="h-6 w-px bg-gray-100"></div>
+          <div class="flex flex-col items-end">
+            <span class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Popularity</span>
+            <span class="text-sm font-black text-gray-700">👥 High</span>
+          </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="flex gap-3">
+          <button
+            class="flex-1 px-4 py-3 bg-gray-50 text-gray-600 font-bold rounded-xl hover:bg-gray-100 transition-all text-xs active:scale-95"
+            (click)="showDetailsInSweetAlert(destination)"
+          >
+            👁️ Details
+          </button>
+          <a
+            routerLink="/booking"
+            [queryParams]="{destination: destination.name}"
+            class="flex-1 px-4 py-3 text-white font-bold text-center rounded-xl transition-all hover:scale-105 hover:shadow-lg active:scale-95 text-xs shadow-md"
+            style="background: linear-gradient(135deg, #2563eb, #1d4ed8)"
+          >
+            Book Now
+          </a>
+        </div>
       </div>
     </div>
-  </section>
+  </ng-template>
+
 </div>

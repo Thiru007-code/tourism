@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { NotificationService } from '../../services/notification.service';
 
 interface FAQItem {
   id: number;
@@ -19,6 +20,7 @@ export class Contact {
   submitting = false;
   messageSuccess = false;
   expandedFAQ: number | null = null;
+  private notificationService = inject(NotificationService);
 
   faqItems: FAQItem[] = [
     {
@@ -77,6 +79,7 @@ export class Contact {
   onSubmit(): void {
     if (this.contactForm.invalid) {
       this.markFormGroupTouched(this.contactForm);
+      this.notificationService.warning('Please complete the contact form correctly.');
       return;
     }
 
@@ -87,6 +90,8 @@ export class Contact {
       this.submitting = false;
       this.messageSuccess = true;
       this.contactForm.reset();
+      
+      this.notificationService.success('Your message has been sent successfully! We will get back to you soon.');
 
       // Hide success message after 5 seconds
       setTimeout(() => {
