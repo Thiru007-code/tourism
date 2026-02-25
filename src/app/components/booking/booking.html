@@ -28,7 +28,7 @@
         📋 Booking Details
       </h2>
 
-      <form [formGroup]="bookingForm" (ngSubmit)="onSubmit()">
+      <form [formGroup]="bookingForm" (ngSubmit)="openConfirmModal()">
         <!-- Destination -->
         <div class="mb-5">
           <label for="destination" class="block mb-2 text-gray-800 font-semibold text-sm sm:text-base">📍 Select Destination</label>
@@ -276,4 +276,55 @@
       </div>
     </div>
   </section>
+
+  <!-- Confirmation Modal -->
+  <div 
+    *ngIf="showConfirmModal"
+    class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in"
+  >
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden animate-zoom-in">
+      <!-- Modal Header -->
+      <div class="bg-blue-600 p-6 text-white text-center">
+        <div class="text-4xl mb-2">🤔</div>
+        <h3 class="text-2xl font-bold">Confirm Booking</h3>
+        <p class="opacity-90">Please review your trip details</p>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 space-y-4">
+        <div class="flex justify-between items-center pb-3 border-b border-gray-100">
+          <span class="text-gray-500 text-sm">Destination:</span>
+          <span class="font-bold text-gray-800">{{ bookingForm.value.destination }}</span>
+        </div>
+        <div class="flex justify-between items-center pb-3 border-b border-gray-100">
+          <span class="text-gray-500 text-sm">Travelers:</span>
+          <span class="font-bold text-gray-800">{{ bookingForm.value.numberOfPeople }} Person(s)</span>
+        </div>
+        <div class="flex justify-between items-center pb-3 border-b border-gray-100">
+          <span class="text-gray-500 text-sm">Duration:</span>
+          <span class="font-bold text-gray-800">{{ totalDays }} {{ totalDays > 1 ? 'Days' : 'Day' }}</span>
+        </div>
+        <div class="flex justify-between items-center pt-2">
+          <span class="text-gray-900 font-bold">Total Amount:</span>
+          <span class="text-2xl font-black text-blue-600">₹{{ totalAmount }}</span>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="p-6 bg-gray-50 flex gap-3">
+        <button 
+          (click)="closeConfirmModal()"
+          class="flex-1 px-4 py-3 border-2 border-gray-300 text-gray-600 font-bold rounded-xl hover:bg-white transition-all active:scale-95"
+        >
+          Cancel
+        </button>
+        <button 
+          (click)="onSubmit()"
+          class="flex-1 px-4 py-3 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-700 shadow-lg shadow-blue-200 transition-all active:scale-95"
+        >
+          Confirm & Pay
+        </button>
+      </div>
+    </div>
+  </div>
 </div>

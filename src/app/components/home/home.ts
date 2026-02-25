@@ -22,10 +22,10 @@ export class Home implements OnInit {
 
   ngOnInit(): void {
     this.tourismService.getDestinations().subscribe((destinations) => {
-      // Indian Favorites (First 4)
-      this.domesticFeatured = destinations.filter(d => d.category === 'domestic').slice(0, 4);
-      // Global Getaways (First 4)
-      this.internationalFeatured = destinations.filter(d => d.category === 'international').slice(0, 4);
+      // Indian Favorites (First 8)
+      this.domesticFeatured = destinations.filter(d => d.category === 'domestic').slice(0, 8);
+      // Global Getaways (First 8)
+      this.internationalFeatured = destinations.filter(d => d.category === 'international').slice(0, 8);
       // Special Exploration Picks (Some others)
       this.specialPicks = destinations.filter(d => 
         !this.domesticFeatured.includes(d) && 

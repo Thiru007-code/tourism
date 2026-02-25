@@ -20,6 +20,7 @@ export class BookingComponent implements OnInit {
   successMessage = '';
   bookingData: Booking | null = null;
   recentBookings: Booking[] = [];
+  showConfirmModal = false;
 
   selectedDestination: Destination | null = null;
   totalAmount = 0;
@@ -98,13 +99,21 @@ export class BookingComponent implements OnInit {
     return !!(field && field.invalid && (field.dirty || field.touched));
   }
 
-  onSubmit(): void {
+  openConfirmModal(): void {
     if (this.bookingForm.invalid) {
       this.markFormGroupTouched(this.bookingForm);
       this.notificationService.error('Please fix the errors in the form before submitting.');
       return;
     }
+    this.showConfirmModal = true;
+  }
 
+  closeConfirmModal(): void {
+    this.showConfirmModal = false;
+  }
+
+  onSubmit(): void {
+    this.closeConfirmModal();
     this.submitting = true;
 
     const booking: Booking = {
