@@ -173,13 +173,13 @@ export class Destinations implements OnInit {
         
         <!-- Quick Info Grid -->
         <div style="display: grid; grid-template-columns: ${isMobile ? '1fr' : '1fr 1fr'}; gap: 12px; margin-bottom: 25px;">
-          <div style="background: #ffffff; padding: 15px; border-radius: 12px; border: 1px solid #f1f5f9; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
-            <p style="color: #64748b; font-size: 11px; font-weight: 700; text-transform: uppercase; margin: 0 0 4px;">📅 Best Time</p>
-            <p style="color: #1e293b; margin: 0; font-size: 14px; font-weight: 600;">October to March</p>
-          </div>
-          <div style="background: #ffffff; padding: 15px; border-radius: 12px; border: 1px solid #f1f5f9; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
-            <p style="color: #64748b; font-size: 11px; font-weight: 700; text-transform: uppercase; margin: 0 0 4px;">⏱️ Trip Duration</p>
-            <p style="color: #1e293b; margin: 0; font-size: 14px; font-weight: 600;">2-5 Days</p>
+          <div style="background: #ffffff; padding: 15px; border-radius: 12px; border: 1px solid #f1f5f9; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); grid-column: span 2;">
+            <p style="color: #64748b; font-size: 11px; font-weight: 700; text-transform: uppercase; margin: 0 0 8px;">🌟 Best Places to Visit</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              ${destination.bestPlaces.map(place => `
+                <span style="background: #f1f5f9; color: #475569; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; border: 1px solid #e2e8f0;">${place}</span>
+              `).join('')}
+            </div>
           </div>
         </div>
         
@@ -189,18 +189,11 @@ export class Destinations implements OnInit {
             <span>✨</span> What's Included:
           </h4>
           <div style="display: grid; grid-template-columns: ${isMobile ? '1fr' : '1fr 1fr'}; gap: 10px;">
-            <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500;">
-              <span style="background: rgba(255,255,255,0.2); padding: 2px; rounded: 4px;">✓</span> Hotel Stay
-            </div>
-            <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500;">
-              <span style="background: rgba(255,255,255,0.2); padding: 2px; rounded: 4px;">✓</span> Sightseeing
-            </div>
-            <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500;">
-              <span style="background: rgba(255,255,255,0.2); padding: 2px; rounded: 4px;">✓</span> Breakfast
-            </div>
-            <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500;">
-              <span style="background: rgba(255,255,255,0.2); padding: 2px; rounded: 4px;">✓</span> Luxury Transport
-            </div>
+            ${destination.inclusions.map(inc => `
+              <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500;">
+                <span style="background: rgba(255,255,255,0.2); padding: 2px; border-radius: 4px; display: flex; align-items: center; justify-content: center; width: 18px; height: 18px;">✓</span> ${inc}
+              </div>
+            `).join('')}
           </div>
         </div>
         

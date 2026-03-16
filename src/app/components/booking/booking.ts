@@ -2,12 +2,12 @@ import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { RouterModule, ActivatedRoute } from '@angular/router';
-import { TourismService, Destination, Booking } from '../../services/tourism.service';
-
+import { TourismService, Destination, Booking, TransportOption } from '../../services/tourism.service';
 import { NotificationService } from '../../services/notification.service';
 
 @Component({
   selector: 'app-booking',
+  standalone: true,
   imports: [CommonModule, ReactiveFormsModule, RouterModule],
   templateUrl: './booking.html',
   styleUrl: './booking.css',
@@ -15,6 +15,8 @@ import { NotificationService } from '../../services/notification.service';
 export class BookingComponent implements OnInit {
   bookingForm: FormGroup;
   destinations: Destination[] = [];
+  transportOptions: TransportOption[] = [];
+  filteredTransportOptions: TransportOption[] = [];
   submitting = false;
   bookingSuccess = false;
   successMessage = '';
@@ -23,6 +25,7 @@ export class BookingComponent implements OnInit {
   showConfirmModal = false;
 
   selectedDestination: Destination | null = null;
+  selectedTransport: TransportOption | null = null;
   totalAmount = 0;
   totalDays = 1;
 
@@ -41,26 +44,26 @@ export class BookingComponent implements OnInit {
       startDate: ['', Validators.required],
       endDate: ['', Validators.required],
       numberOfPeople: [1, [Validators.required, Validators.min(1)]],
+      transportType: ['Standard Sedan', Validators.required],
       specialRequests: [''],
     });
 
-    // Watch for changes to calculate total
-    this.bookingForm.valueChanges.subscribe(values => {
+    this.bookingForm.valueChanges.subscribe(() => {
       this.calculateTotal();
     });
   }
 
   ngOnInit(): void {
     window.scrollTo(0, 0);
-    // Load destinations
+    this.transportOptions = this.tourismService.getTransportOptions();
+    
     this.tourismService.getDestinations().subscribe((destinations) => {
       this.destinations = destinations;
-      
       this.route.queryParams.subscribe(params => {
         if (params['destination']) {
           this.bookingForm.patchValue({ destination: params['destination'] });
-          this.notificationService.info(`Ready to book your trip to ${params['destination']}!`);
         }
+        this.calculateTotal(); // Ensure calculation happens after designations and params are ready
       });
     });
 
@@ -68,12 +71,13 @@ export class BookingComponent implements OnInit {
   }
 
   calculateTotal(): void {
-    const destName = this.bookingForm.value.destination;
-    const people = this.bookingForm.value.numberOfPeople || 1;
-    const start = this.bookingForm.value.startDate;
-    const end = this.bookingForm.value.endDate;
+    const formValues = this.bookingForm.getRawValue();
+    const destName = formValues.destination;
+    const people = formValues.numberOfPeople || 1;
+    const start = formValues.startDate;
+    const end = formValues.endDate;
+    const tType = formValues.transportType;
     
-    // Calculate total days
     if (start && end) {
       const startDate = new Date(start);
       const endDate = new Date(end);
@@ -83,12 +87,28 @@ export class BookingComponent implements OnInit {
     } else {
       this.totalDays = 1;
     }
-    
     this.selectedDestination = this.destinations.find(d => d.name === destName) || null;
     
+    // Update transport options based on destination
     if (this.selectedDestination) {
-      // Multiply by people AND days for dynamic pricing
-      this.totalAmount = this.selectedDestination.price * people * this.totalDays;
+      this.filteredTransportOptions = this.transportOptions.filter(t => 
+        this.selectedDestination?.allowedTransport.includes(t.type)
+      );
+      
+      // If current selected transport is not allowed, pick the first one from allowed list
+      if (!this.selectedDestination.allowedTransport.includes(tType) && this.filteredTransportOptions.length > 0) {
+        this.bookingForm.patchValue({ transportType: this.filteredTransportOptions[0].type }, { emitEvent: false });
+        this.selectedTransport = this.filteredTransportOptions[0];
+      } else {
+        this.selectedTransport = this.transportOptions.find(t => t.type === tType) || null;
+      }
+    } else {
+      this.filteredTransportOptions = [];
+      this.selectedTransport = null;
+    }
+
+    if (this.selectedDestination) {
+      this.totalAmount = this.selectedDestination.price * (people || 1) * this.totalDays;
     } else {
       this.totalAmount = 0;
     }
@@ -102,7 +122,7 @@ export class BookingComponent implements OnInit {
   openConfirmModal(): void {
     if (this.bookingForm.invalid) {
       this.markFormGroupTouched(this.bookingForm);
-      this.notificationService.error('Please fix the errors in the form before submitting.');
+      this.notificationService.error('Please fix the errors in the form.');
       return;
     }
     this.showConfirmModal = true;
@@ -116,37 +136,34 @@ export class BookingComponent implements OnInit {
     this.closeConfirmModal();
     this.submitting = true;
 
+    const values = this.bookingForm.getRawValue();
     const booking: Booking = {
       id: 0,
-      destination: this.bookingForm.value.destination,
-      name: this.bookingForm.value.name,
-      email: this.bookingForm.value.email,
-      phone: this.bookingForm.value.phone,
-      startDate: this.bookingForm.value.startDate,
-      endDate: this.bookingForm.value.endDate,
+      destination: values.destination,
+      name: values.name,
+      email: values.email,
+      phone: values.phone,
+      startDate: values.startDate,
+      endDate: values.endDate,
       totalDays: this.totalDays,
-      numberOfPeople: this.bookingForm.value.numberOfPeople,
+      numberOfPeople: values.numberOfPeople,
+      transportType: values.transportType,
       totalAmount: this.totalAmount,
-      specialRequests: this.bookingForm.value.specialRequests,
+      specialRequests: values.specialRequests,
     };
 
     this.tourismService.submitBooking(booking).subscribe((response) => {
       this.submitting = false;
-
       if (response.success) {
         this.bookingData = { ...booking, id: response.result?.bookingId || 'BK' + Date.now() };
         this.successMessage = response.message;
         this.bookingSuccess = true;
         this.recentBookings = this.tourismService.getBookings();
-        this.bookingForm.reset({ numberOfPeople: 1 });
-
-        this.notificationService.success('Booking Confirmed! Email sent. ✈️');
-
-        setTimeout(() => {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }, 100);
+        this.bookingForm.reset({ numberOfPeople: 1, transportType: 'Standard Sedan' });
+        this.notificationService.success('Booking Confirmed! ✈️');
+        setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 100);
       } else {
-        this.notificationService.error(response.message || 'Booking failed. Please try again.');
+        this.notificationService.error(response.message || 'Booking failed.');
       }
     });
   }
@@ -155,7 +172,6 @@ export class BookingComponent implements OnInit {
     Object.keys(formGroup.controls).forEach((key) => {
       const control = formGroup.get(key);
       control?.markAsTouched();
-
       if (control instanceof FormGroup) {
         this.markFormGroupTouched(control);
       }

@@ -34,6 +34,12 @@
             📞 Contact
           </a>
         </li>
+        <li>
+          <a routerLink="/revenue" routerLinkActive="active"
+             class="nav-link text-white/90 hover:text-white hover:bg-white/20 px-3 py-2 rounded-lg text-sm font-semibold transition-all">
+            📊 Analytics
+          </a>
+        </li>
       </ul>
 
       <!-- Desktop User + Logout -->
@@ -107,6 +113,12 @@
             <a routerLink="/contact" routerLinkActive="active-mobile" (click)="closeMenu()"
                class="flex items-center gap-4 text-white hover:text-blue-400 py-3 text-2xl font-black transition-all">
               <span class="text-xl">📞</span> Contact
+            </a>
+          </li>
+          <li>
+            <a routerLink="/revenue" routerLinkActive="active-mobile" (click)="closeMenu()"
+               class="flex items-center gap-4 text-white hover:text-blue-400 py-3 text-2xl font-black transition-all">
+              <span class="text-xl">📊</span> Analytics
             </a>
           </li>
         </ul>

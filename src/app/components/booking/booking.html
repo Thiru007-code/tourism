@@ -23,10 +23,17 @@
   <!-- Booking Form + Sidebar -->
   <section class="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 mb-8 sm:mb-12">
     <!-- Form -->
-    <div class="lg:col-span-2 bg-white p-6 sm:p-8 rounded-xl shadow-lg animate-slide-in-left">
-      <h2 class="text-xl sm:text-2xl text-gray-800 mb-6 pb-4 border-b-2 font-bold" style="border-color: #2563eb">
-        📋 Booking Details
-      </h2>
+    <!-- Booking Form Container -->
+    <div class="lg:col-span-2 glass-card p-6 sm:p-10 rounded-3xl shadow-2xl animate-fade-in border border-white/40">
+      <div class="flex items-center gap-4 mb-8 pb-6 border-b border-gray-100">
+        <div class="w-12 h-12 bg-blue-600/10 rounded-xl flex items-center justify-center text-2xl animate-pulse-gentle">
+          ✨
+        </div>
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black text-gray-800 tracking-tight">Booking Details</h2>
+          <p class="text-[11px] text-gray-400 font-bold uppercase tracking-widest mt-0.5">Please fill with care</p>
+        </div>
+      </div>
 
       <form [formGroup]="bookingForm" (ngSubmit)="openConfirmModal()">
         <!-- Destination -->
@@ -134,6 +141,35 @@
           </span>
         </div>
 
+        <!-- Transport selection -->
+        <div class="mb-6">
+          <label class="block mb-3 text-gray-800 font-semibold text-sm sm:text-base">🚗 Select Transportation</label>
+          
+          <!-- Empty State -->
+          <div *ngIf="!selectedDestination" class="p-8 border-2 border-dashed border-gray-200 rounded-xl text-center">
+            <p class="text-gray-400 text-sm">Please select a destination first to see available transport options</p>
+          </div>
+
+          <!-- Dynamic Options -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" *ngIf="selectedDestination">
+            <div *ngFor="let option of filteredTransportOptions" 
+                 (click)="bookingForm.patchValue({transportType: option.type})"
+                 class="p-4 border-2 rounded-xl cursor-pointer transition-all hover:bg-blue-50 relative group"
+                 [ngClass]="bookingForm.value.transportType === option.type ? 'border-blue-600 bg-blue-50/50' : 'border-gray-200 bg-white'">
+              <div class="flex items-center gap-3">
+                <span class="text-2xl">{{ option.icon }}</span>
+                <div class="flex-1 min-w-0">
+                  <h4 class="font-bold text-gray-800 text-xs truncate uppercase tracking-tight">{{ option.type }}</h4>
+                  <p class="text-[9px] text-green-500 font-bold uppercase tracking-widest mt-0.5">
+                    Included in Package
+                  </p>
+                </div>
+              </div>
+              <div *ngIf="bookingForm.value.transportType === option.type" class="absolute -top-2 -right-2 bg-blue-600 text-white text-[10px] w-5 h-5 flex items-center justify-center rounded-full shadow-lg">✓</div>
+            </div>
+          </div>
+        </div>
+
         <!-- Special Requests -->
         <div class="mb-6">
           <label for="requests" class="block mb-2 text-gray-800 font-semibold text-sm sm:text-base">💬 Special Requests <span class="font-normal text-gray-400">(Optional)</span></label>
@@ -153,17 +189,21 @@
               <span class="text-blue-600 text-lg">🏷️</span>
               <span class="text-gray-600 text-[13px]">Package Price</span>
             </div>
-            <span class="font-bold text-gray-800 text-sm">₹{{ selectedDestination.price }} <small class="font-normal opacity-60">/ day</small></span>
+            <span class="font-bold text-gray-800 text-sm">₹{{ selectedDestination?.price }} <small class="font-normal opacity-60">/ day</small></span>
           </div>
           
           <div class="space-y-2 mb-4">
-            <div class="flex justify-between text-[12px] text-gray-500 italic">
+            <div class="flex justify-between text-[11px] text-gray-500 italic">
               <span>Duration</span>
-              <span>{{ totalDays }} {{ totalDays > 1 ? 'Days' : 'Day' }}</span>
+              <span class="font-bold text-gray-700">{{ totalDays }} {{ totalDays > 1 ? 'Days' : 'Day' }}</span>
             </div>
-            <div class="flex justify-between text-[12px] text-gray-500 italic">
+            <div class="flex justify-between text-[11px] text-gray-500 italic">
               <span>Travelers</span>
-              <span>x{{ bookingForm.value.numberOfPeople || 1 }}</span>
+              <span class="font-bold text-gray-700">x{{ bookingForm.value.numberOfPeople || 1 }}</span>
+            </div>
+            <div class="flex justify-between text-[11px] text-gray-500 italic" *ngIf="selectedTransport">
+              <span>Transport Charges</span>
+              <span class="font-bold text-green-600">Included ({{ selectedTransport.type }})</span>
             </div>
           </div>
 
@@ -190,18 +230,25 @@
 
       <!-- Success Message -->
       <div
-        class="bg-gradient-to-r from-green-400 to-blue-500 p-6 sm:p-8 rounded-xl text-center mt-6 text-white animate-zoom-in"
+        class="bg-gradient-to-br from-blue-600 to-indigo-700 p-8 sm:p-12 rounded-3xl text-center mt-6 text-white animate-zoom-in shadow-2xl relative overflow-hidden"
         *ngIf="bookingSuccess"
       >
-        <div class="text-5xl mb-3">✅</div>
-        <h3 class="text-xl sm:text-2xl font-bold mb-2">🎉 Booking Confirmed!</h3>
-        <p class="mb-2 text-sm sm:text-base">{{ successMessage }}</p>
-        <p class="font-bold text-lg mb-4">Booking ID: #{{ bookingData?.id }}</p>
-        <a
-          routerLink="/destinations"
-          class="inline-block px-6 py-2 bg-white text-blue-600 font-bold rounded-lg transition-all hover:bg-gray-100"
-          >🎫 Explore More</a
-        >
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-10"></div>
+        <div class="relative z-10">
+          <div class="text-7xl mb-6 animate-bounce-custom">🎊</div>
+          <h3 class="text-2xl sm:text-4xl font-black mb-4 drop-shadow-md">Booking Confirmed!</h3>
+          <p class="mb-4 text-lg opacity-90 font-medium">{{ successMessage }}</p>
+          <div class="bg-white/20 backdrop-blur-md rounded-2xl py-4 px-6 mb-8 inline-block border border-white/30">
+            <p class="text-[10px] uppercase font-bold tracking-widest opacity-80 mb-1">Ticket Reference</p>
+            <p class="font-black text-2xl tracking-tighter">#{{ bookingData?.id }}</p>
+          </div>
+          <br>
+          <a
+            routerLink="/destinations"
+            class="inline-block px-10 py-4 bg-white text-blue-600 font-black rounded-xl transition-all hover:scale-105 hover:shadow-2xl active:scale-95 shadow-xl btn-lift"
+            >🎫 EXPLORE MORE ADVENTURES</a
+          >
+        </div>
       </div>
     </div>
 
@@ -231,14 +278,56 @@
         </li>
       </ul>
 
-      <div class="mt-6 pt-6 border-t-2 border-gray-200">
-        <h4 class="font-bold mb-3 text-sm" style="color: #2563eb">📦 Package Includes</h4>
+      <!-- Destination Details (Dynamic) -->
+      <div *ngIf="selectedDestination" class="mt-6 pt-6 border-t-2 border-gray-100 animate-fade-in">
+        <div class="relative mb-6 group overflow-hidden rounded-xl shadow-md">
+          <img [src]="selectedDestination.image" [alt]="selectedDestination.name" class="w-full h-40 object-cover transition-transform duration-500 group-hover:scale-110">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-4">
+            <div>
+              <p class="text-[10px] text-white/70 font-bold uppercase tracking-widest">{{ selectedDestination.type }}</p>
+              <h3 class="text-white font-bold text-xl">{{ selectedDestination.name }}</h3>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="text-lg sm:text-xl text-gray-800 mb-4 font-bold flex items-center gap-2">
+          <span>✨</span> {{ selectedDestination?.name }} Highlights
+        </h3>
+        
+        <div class="space-y-4 mb-6">
+          <div class="bg-blue-50 p-3 rounded-lg border border-blue-100">
+            <p class="text-[10px] text-blue-600 font-bold uppercase tracking-wider mb-1">📅 Best time to visit</p>
+            <p class="text-sm font-semibold text-gray-800">{{ selectedDestination?.bestTime }}</p>
+          </div>
+          <div class="bg-amber-50 p-4 rounded-lg border border-amber-100">
+            <p class="text-[10px] text-amber-600 font-bold uppercase tracking-wider mb-2">🌟 Best Places to Visit</p>
+            <div class="flex flex-wrap gap-2">
+              <span *ngFor="let place of selectedDestination?.bestPlaces" class="bg-white px-2 py-1 rounded-md text-[11px] font-bold text-gray-600 border border-amber-200">
+                {{ place }}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-blue-600 to-blue-700 p-5 rounded-xl text-white shadow-lg overflow-hidden relative">
+          <div class="absolute -top-4 -right-4 w-16 h-16 bg-white/10 rounded-full blur-xl"></div>
+          <h4 class="font-bold mb-4 text-sm flex items-center gap-2 relative z-10">
+            <span class="bg-white/20 p-1 rounded-md">📦</span> Your Package Includes
+          </h4>
+          <ul class="list-none p-0 m-0 space-y-3 relative z-10">
+            <li *ngFor="let inc of selectedDestination?.inclusions" class="flex items-center gap-3 text-[13px] font-medium animate-fade-in">
+              <span class="w-5 h-5 bg-white/20 rounded-full flex items-center justify-center text-[10px]">✓</span>
+              {{ inc }}
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t-2 border-gray-200" *ngIf="!selectedDestination">
+        <h4 class="font-bold mb-3 text-sm" style="color: #2563eb">📦 Standard Package Includes</h4>
         <ul class="list-none p-0 m-0 space-y-1">
-          <li class="py-1 text-gray-600 text-sm">✓ Accommodation</li>
-          <li class="py-1 text-gray-600 text-sm">✓ Local Transportation</li>
-          <li class="py-1 text-gray-600 text-sm">✓ Guided Tours</li>
-          <li class="py-1 text-gray-600 text-sm">✓ Meals</li>
-          <li class="py-1 text-gray-600 text-sm">✓ Travel Insurance</li>
+          <li class="py-1 text-gray-600 text-sm italic">✓ Professional Tour Guide</li>
+          <li *ngFor="let opt of ['All Transfers', 'Premium Stay', 'Daily Breakfast', 'Sightseeing']" class="py-1 text-gray-600 text-sm">✓ {{ opt }}</li>
         </ul>
       </div>
     </aside>
@@ -267,6 +356,7 @@
               <span>📅 {{ booking.startDate }} → {{ booking.endDate }}</span>
               <span>✨ Duration: {{ booking.totalDays }} {{ booking.totalDays > 1 ? 'Days' : 'Day' }}</span>
               <span>👥 {{ booking.numberOfPeople }} Travelers</span>
+              <span>🚗 {{ booking.transportType }}</span>
             </div>
           </div>
           <span class="inline-block px-2 py-1 bg-green-100 text-green-700 rounded-full text-xs font-bold shrink-0">
@@ -299,6 +389,10 @@
         <div class="flex justify-between items-center pb-3 border-b border-gray-100">
           <span class="text-gray-500 text-sm">Travelers:</span>
           <span class="font-bold text-gray-800">{{ bookingForm.value.numberOfPeople }} Person(s)</span>
+        </div>
+        <div class="flex justify-between items-center pb-3 border-b border-gray-100">
+          <span class="text-gray-500 text-sm">Transport:</span>
+          <span class="font-bold text-gray-800">{{ bookingForm.value.transportType }}</span>
         </div>
         <div class="flex justify-between items-center pb-3 border-b border-gray-100">
           <span class="text-gray-500 text-sm">Duration:</span>
