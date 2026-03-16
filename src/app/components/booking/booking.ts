@@ -108,7 +108,7 @@ export class BookingComponent implements OnInit {
     }
 
     if (this.selectedDestination) {
-      this.totalAmount = this.selectedDestination.price * (people || 1) * this.totalDays;
+      this.totalAmount = this.selectedDestination.price * (people || 1);
     } else {
       this.totalAmount = 0;
     }
